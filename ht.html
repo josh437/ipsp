@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lost & Found Notification System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --glass: rgba(42, 9, 50, 0.12);
+      --glass-strong: rgba(23, 41, 103, 0.18);
+      --brand: #2563eb;
+      --brand-2: #1e40af;
+      --text: #fff;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%; margin: 0;
+      font-family: 'Inter', system-ui, 'Segoe UI', sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    body {
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    }
+
+    /* NAVIGATION BAR */
+    nav {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      padding: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+    }
+    nav a {
+      margin-right: 1rem;
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+    }
+    nav .right a {
+      margin-left: 1rem;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 1.25rem; }
+    header { display: flex; gap: .75rem; align-items: center; margin-bottom: 1rem; }
+
+    .logo {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff4d4d, #ffb84d);
+      color: white; font-weight: 900;
+      display: grid; place-items: center;
+      font-size: 1rem; border: none;
+    }
+    .title {
+      background: linear-gradient(90deg, #ff8a00, #e52e71);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-size: 1.2rem; font-weight: 800;
+    }
+    .layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem; }
+    @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+
+    input, select, textarea {
+      width: 100%; padding: .6rem .8rem;
+      margin-top: .35rem; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: transparent; color: white;
+    }
+    textarea { min-height: 110px; }
+
+    button {
+      padding: .6rem .85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: white;
+      cursor: pointer;
+    }
+    button.primary {
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      border: none;
+      box-shadow: 0 4px 15px rgba(255,65,108,0.4);
+    }
+    button.primary:hover {
+      transform: scale(1.03);
+      transition: .2s;
+    }
+
+    .list { margin-top: 1rem; display: grid; gap: .75rem; }
+    .item {
+      background: linear-gradient(135deg, #2a2a72, #009ffd);
+      padding: 1rem;
+      border-radius: 12px;
+      color: white; border: none;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    }
+    .admin-panel-btns button {
+      margin-right: .4rem;
+    }
+
+    /* Login Card Center */
+    #login-page {
+      max-width: 450px;
+      margin: 4rem auto;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ⭐ NAV BAR -->
+<nav>
+  <div class="left">
+    <a href="index.html">Home</a>
+    <a href="review.html">Review Files</a>
+  </div>
+
+  <div class="right">
+    <a href="login.html" id="loginBtn">Admin Login</a>
+    <a href="index.html" id="logoutBtn" style="display:none;">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  <header>
+    <div class="logo">LF</div>
+    <div class="title">Lost & Found Notification System</div>
+  </header>
+
+  <main class="layout">
+    <section class="card" id="post-section">
+      <h2 id="form-title">Add an Item</h2>
+
+      <form id="lf-form">
+
+        <label>Person Who Found the Item
+          <input name="finder" placeholder="e.g., John D." required>
+        </label>
+
+        <label>Status
+          <select name="status">
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+        </label>
+
+        <label>Date
+          <input name="date" type="date" required>
+        </label>
+
+        <label>Location
+          <input name="location" placeholder="Where it was found/lost">
+        </label>
+
+        <label>Contact
+          <input name="contact" placeholder="Contact Number" required>
+        </label>
+
+        <label>Description
+          <textarea name="description"></textarea>
+        </label>
+
+        <label>Photo
+          <input name="photo" type="file" accept="image/*">
+        </label>
+
+        <button class="primary" type="submit" id="submitBtn">Post Item</button>
+      </form>
+    </section>
+
+    <aside class="card">
+      <h2>Items</h2>
+      <div id="list" class="list"></div>
+      
+    </aside>
+  </main>
+</div>
+
+<script>
+  const FORM_KEY = "lf-items-v5";
+  const ADMIN_KEY = "lf-admin-login";
+
+  // Admin credentials
+  const ADMIN_USER = "admin";
+  const ADMIN_PASS = "12345";
+
+  function readItems() { return JSON.parse(localStorage.getItem(FORM_KEY) || "[]"); }
+  function writeItems(items) { localStorage.setItem(FORM_KEY, JSON.stringify(items)); }
+  function isAdmin() { return localStorage.getItem(ADMIN_KEY) === "true"; }
+
+  // Show logout if admin
+  document.getElementById("logoutBtn").style.display = isAdmin() ? "inline-block" : "none";
+  document.getElementById("loginBtn").style.display = isAdmin() ? "none" : "inline-block";
+
+  async function fileToDataUrl(file) {
+    return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
+  }
+
+  document.getElementById("lf-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+
+    const item = {
+      id: Date.now(),
+      finder: fd.get("finder"),
+      status: fd.get("status"),
+      location: fd.get("location"),
+      date: fd.get("date"),
+      contact: fd.get("contact"),
+      description: fd.get("description"),
+      photo: "",
+      returned: false
+    };
+
+    const file = fd.get("photo");
+    if (file && file.size) item.photo = await fileToDataUrl(file);
+
+    const items = readItems();
+    items.unshift(item);
+    writeItems(items);
+
+    e.target.reset();
+    renderItems();
+  });
+
+  function renderItems() {
+    const list = document.getElementById("list");
+    const items = readItems();
+    list.innerHTML = "";
+
+    items.forEach(it => {
+      const box = document.createElement("div");
+      box.className = "item";
+
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between;">
+          <div>
+            <strong>Found by: ${it.finder}</strong><br>
+            <small>${it.location} • ${it.date}</small>
+          </div>
+
+          <div>
+            <label style="font-size:.8rem;">
+              <input type="checkbox" data-id="${it.id}" ${it.returned ? "checked" : ""}>
+              Returned
+            </label>
+          </div>
+        </div>
+
+        <p>${it.description}</p>
+        ${it.photo ? `<img src="${it.photo}" style="width:120px;border-radius:8px;">` : ""}
+
+        ${isAdmin() ? `
+          <div class="admin-panel-btns" style="margin-top:.5rem;">
+            <button onclick="editItem(${it.id})">✏ Edit</button>
+            <button onclick="deleteItem(${it.id})">❌ Delete</button>
+          </div>
+        ` : ""}
+      `;
+
+      list.appendChild(box);
+    });
+
+    document.querySelectorAll("input[type='checkbox']").forEach(cb => {
+      cb.addEventListener("change", e => {
+        const items = readItems();
+        const item = items.find(i => i.id == e.target.dataset.id);
+        item.returned = e.target.checked;
+        writeItems(items);
+      });
+    });
+  }
+
+  function deleteItem(id) {
+    const items = readItems().filter(i => i.id !== id);
+    writeItems(items);
+    renderItems();
+  }
+
+  window.editItem = function(id) {
+    alert("⚙ Edit function is ready — You can expand this for full editing!");
+  }
+
+  renderItems();
+</script>
+
+</body>
+</html>
+
+
+
+

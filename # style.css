@@ -1,0 +1,145 @@
+:local-link
+:root {
+  --glass: rgba(42, 9, 50, 0.12);
+  --glass-strong: rgba(23, 41, 103, 0.18);
+  --brand: #2563eb;
+  --brand-2: #1e40af;
+  --text: #fff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', system-ui, ;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.bg-container {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+}
+
+.bg-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(180deg, rgba(20, 81, 203, 0.15), rgba(10,20,40,0.35));
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 8px 30px rgba(37,99,235,.3);
+  font-weight: 800;
+}
+
+.title { font-size: 1.2rem; font-weight: 800; }
+.subtitle { opacity: .95; font-size: .95rem; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1rem;
+}
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--glass);
+  border-radius: 16px;
+  padding: 1rem;
+  color: white;
+  backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: .6rem .8rem;
+  margin-top: .35rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: transparent;
+  color: white;
+}
+
+textarea { min-height: 110px; resize: vertical; }
+
+button {
+  padding: .6rem .85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: white;
+  cursor: pointer;
+}
+
+button.primary {
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  border: none;
+  box-shadow: 0 8px 20px rgba(37,99,235,.25);
+}
+
+.list {
+  margin-top: 1rem;
+  display: grid;
+  gap: .75rem;
+}
+
+.item {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  background: rgba(255,255,255,.05);
+  padding: .6rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.06);
+}
+
+.thumb {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #0b1020;
+}
+
+footer {
+  color: white;
+  opacity: .85;
+  text-align: center;
+  padding: 1rem 0;
+}
+

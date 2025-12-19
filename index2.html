@@ -1,0 +1,128 @@
+
+ <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lost & Found — Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-left">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="review.html" class="nav-link">Review</a>
+  </div>
+  <div class="nav-right">
+    <a href="admin.html" id="adminLink" class="nav-link">Admin Panel</a>
+    <a href="login.html" id="loginLink" class="nav-link">Admin Login</a>
+    <a id="logoutLink" class="nav-link" style="display:none;cursor:pointer">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  <header>
+    <div class="logo">LF</div>
+    <div class="title">Lost & Found Notification System</div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2 id="form-title">Post an Item</h2>
+
+      <form id="lf-form">
+        <label>Person Who Found the Item
+          <input name="finder" placeholder="e.g., John D." required>
+        </label>
+
+        <label>Status
+          <select name="status">
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+        </label>
+
+        <label>Date
+          <input name="date" type="date" required>
+        </label>
+
+        <label>Location
+          <input name="location" placeholder="Where it was found/lost">
+        </label>
+
+        <label>Contact
+          <input name="contact" placeholder="Contact Number" required>
+        </label>
+
+        <label>Description
+          <textarea name="description" placeholder="Add details (color, brand, marks)"></textarea>
+        </label>
+
+        <label>Photo
+          <input name="photo" type="file" accept="image/*">
+        </label>
+
+        <div style="display:flex; gap:.6rem; align-items:center; margin-top:.6rem;">
+          <button class="primary" type="submit" id="submitBtn">Post Item</button>
+          <button type="button" id="clearBtn">Clear Form</button>
+        </div>
+      </form>
+
+      <div style="margin-top:1rem;">
+        <button id="exportBtn" class="primary">🔐 Export Returned Items (encoded)</button>
+        <button id="csvBtn">⬇ Export CSV (admin)</button>
+        <button id="notifyAllBtn" title="Send SMS to 110 teachers">📣 Notify Teachers</button>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2>Items</h2>
+
+      <!-- Search & Controls -->
+      <div style="margin-bottom:1rem;">
+        <input id="searchInput" placeholder="Search (finder, location, description)..." style="width:100%; padding:.6rem; border-radius:10px; margin-bottom:.5rem;">
+        <div style="display:flex; gap:.5rem;">
+          <select id="filterSelect" style="flex:1; padding:.5rem; border-radius:8px;">
+            <option value="all">Show All</option>
+            <option value="lost">Only Lost</option>
+            <option value="found">Only Found</option>
+            <option value="returned">Returned Items</option>
+            <option value="not-returned">Not Returned Items</option>
+          </select>
+
+          <select id="sortSelect" style="width:220px; padding:.5rem; border-radius:8px;">
+            <option value="newest">Sort: Newest</option>
+            <option value="oldest">Sort: Oldest</option>
+            <option value="returned-first">Returned first</option>
+            <option value="not-returned-first">Not returned first</option>
+          </select>
+        </div>
+
+        <div style="display:flex; gap:.5rem; margin-top:.6rem; align-items:center;">
+          <label>Per page:
+            <select id="pageSize" style="margin-left:.4rem;">
+              <option>5</option><option>10</option><option>20</option>
+            </select>
+          </label>
+          <div style="margin-left:auto;">
+            <span id="paginationInfo"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="list" class="list"></div>
+
+      <div style="display:flex; justify-content:center; gap:.5rem; margin-top:.8rem;">
+        <button id="prevPage">Prev</button>
+        <button id="nextPage">Next</button>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // attach controls that depend on DOM ready in app.js — but ensure listeners exist
+</script>
+</body>
+</html>

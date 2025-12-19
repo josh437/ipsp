@@ -1,0 +1,1422 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Community Lost & Found</title> 
+    <link rel="stylesheet" 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> 
+    <style> 
+        :root { 
+            --primary-color: #4a6fa5; 
+            --primary-dark: #3a5a80; 
+            --secondary-color: #166088; 
+            --accent-color: #4fc3f7; 
+            --light-color: #f8f9fa; 
+            --dark-color: #343a40; 
+            --success-color: #28a745; 
+            --danger-color: #dc3545; 
+            --warning-color: #ffc107; 
+            --gray-color: #6c757d; 
+            --border-radius: 8px; 
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+            --transition: all 0.3s ease; 
+        } 
+         
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        } 
+         
+        body { 
+            background-color: #f5f5f5; 
+            color: var(--dark-color); 
+            line-height: 1.6; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+        } 
+         
+        .container { 
+            width: 100%; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 0 1rem; 
+        } 
+         
+        /* Header Styles */ 
+        header { 
+            background-color: var(--primary-color); 
+            color: white; 
+            padding: 1rem 0; 
+            box-shadow: var(--box-shadow); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        } 
+         
+        .header-container { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        } 
+         
+        .logo { 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem; 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+            text-decoration: none; 
+            color: white; 
+        } 
+         
+        .logo i { 
+            font-size: 1.8rem; 
+        } 
+         
+         
+        nav { 
+            display: flex; 
+            gap: 1rem; 
+        } 
+         
+        .nav-toggle { 
+            display: none; 
+            background: none; 
+            border: none; 
+            color: white; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+        } 
+         
+        .nav-links { 
+            display: flex; 
+            gap: 1rem; 
+            list-style: none; 
+        } 
+         
+        .nav-links a { 
+            color: white; 
+            text-decoration: none; 
+            padding: 0.5rem 1rem; 
+            border-radius: var(--border-radius); 
+            transition: var(--transition); 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem; 
+        } 
+         
+        .nav-links a:hover, .nav-links a.active { 
+            background-color: var(--primary-dark); 
+        } 
+         
+        .nav-links a i { 
+            font-size: 1.1rem; 
+        } 
+         
+        /* Hero Section */ 
+        .hero { 
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); 
+            color: white; 
+            padding: 3rem 0; 
+            text-align: center; 
+            margin-bottom: 2rem; 
+        } 
+         
+        .hero h2 { 
+            margin-bottom: 1rem; 
+            font-size: 2.2rem; 
+        } 
+         
+        .hero p { 
+            font-size: 1.1rem; 
+            max-width: 700px; 
+            margin: 0 auto 1.5rem; 
+        } 
+         
+         
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 0.5rem; 
+            background-color: var(--accent-color); 
+            color: white; 
+            padding: 0.75rem 1.5rem; 
+            border: none; 
+            border-radius: var(--border-radius); 
+            cursor: pointer; 
+            text-decoration: none; 
+            font-size: 1rem; 
+            font-weight: 500; 
+            transition: var(--transition); 
+            box-shadow: var(--box-shadow); 
+        } 
+         
+        .btn:hover { 
+            background-color: #3da8d8; 
+            transform: translateY(-2px); 
+        } 
+         
+        .btn:active { 
+            transform: translateY(0); 
+        } 
+         
+        .btn-sm { 
+            padding: 0.5rem 1rem; 
+            font-size: 0.9rem; 
+        } 
+         
+        .btn-outline { 
+            background-color: transparent; 
+            border: 2px solid var(--accent-color); 
+            color: var(--accent-color); 
+        } 
+         
+        .btn-outline:hover { 
+            background-color: var(--accent-color); 
+            color: white; 
+        } 
+         
+        .btn-success { 
+            background-color: var(--success-color); 
+        } 
+         
+        .btn-success:hover { 
+            background-color: #218838; 
+        } 
+         
+        .btn-danger { 
+            background-color: var(--danger-color); 
+        } 
+         
+        .btn-danger:hover { 
+            background-color: #c82333; 
+        } 
+         
+        .btn-warning { 
+            background-color: var(--warning-color); 
+            color: var(--dark-color); 
+        } 
+         
+        .btn-warning:hover { 
+            background-color: #e0a800; 
+        } 
+         
+         
+        .form-group { 
+            margin-bottom: 1.25rem; 
+        } 
+         
+        label { 
+            display: block; 
+            margin-bottom: 0.5rem; 
+            font-weight: 600; 
+        } 
+         
+        input, select, textarea { 
+            width: 100%; 
+            padding: 0.75rem; 
+            border: 1px solid #ddd; 
+            border-radius: var(--border-radius); 
+            font-size: 1rem; 
+            transition: var(--transition); 
+        } 
+         
+        input:focus, select:focus, textarea:focus { 
+            outline: none; 
+            border-color: var(--accent-color); 
+            box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.25); 
+        } 
+         
+        textarea { 
+            min-height: 120px; 
+            resize: vertical; 
+        } 
+         
+         
+        .posts-container { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 1.5rem; 
+            margin-top: 2rem; 
+        } 
+         
+        .post-card { 
+            background-color: white; 
+            border-radius: var(--border-radius); 
+            box-shadow: var(--box-shadow); 
+            overflow: hidden; 
+            transition: var(--transition); 
+            display: flex; 
+            flex-direction: column; 
+        } 
+         
+        .post-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); 
+        } 
+         
+        .post-image { 
+            height: 200px; 
+            background-color: #eee; 
+            background-size: cover; 
+            background-position: center; 
+            position: relative; 
+        } 
+         
+        .post-image.no-image { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: var(--gray-color); 
+            font-size: 1.2rem; 
+        } 
+         
+        .post-badge { 
+            position: absolute; 
+            top: 0.75rem; 
+            right: 0.75rem; 
+            padding: 0.25rem 0.75rem; 
+            border-radius: 1rem; 
+            font-size: 0.75rem; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+        } 
+         
+        .badge-lost { 
+            background-color: #fff3cd; 
+            color: #856404; 
+        } 
+         
+        .badge-found { 
+            background-color: #d4edda; 
+            color: #155724; 
+        } 
+         
+        .post-content { 
+            padding: 1.25rem; 
+            flex-grow: 1; 
+            display: flex; 
+            flex-direction: column; 
+        } 
+         
+        .post-title { 
+            font-size: 1.25rem; 
+            margin-bottom: 0.75rem; 
+            color: var(--primary-color); 
+        } 
+         
+        .post-meta { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 0.75rem; 
+            font-size: 0.85rem; 
+            color: var(--gray-color); 
+        } 
+         
+        .post-description { 
+            margin-bottom: 1rem; 
+            flex-grow: 1; 
+        } 
+         
+        .post-details { 
+            font-size: 0.9rem; 
+            margin-bottom: 0.5rem; 
+        } 
+         
+        .post-details strong { 
+            color: var(--dark-color); 
+        } 
+         
+        .post-actions { 
+            display: flex; 
+            gap: 0.5rem; 
+            margin-top: 1rem; 
+        } 
+         
+         
+        .modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0, 0, 0, 0.5); 
+            z-index: 2000; 
+            justify-content: center; 
+            align-items: center; 
+            padding: 1rem; 
+            opacity: 0; 
+            transition: opacity 0.3s ease; 
+        } 
+         
+        .modal.show { 
+            display: flex; 
+            opacity: 1; 
+        } 
+         
+        .modal-content { 
+            background-color: white; 
+            padding: 1.5rem; 
+            border-radius: var(--border-radius); 
+            width: 100%; 
+            max-width: 600px; 
+            max-height: 90vh; 
+            overflow-y: auto; 
+            transform: translateY(-20px); 
+            transition: transform 0.3s ease; 
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); 
+        } 
+         
+        .modal.show .modal-content { 
+            transform: translateY(0); 
+        } 
+         
+        .modal-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 1.5rem; 
+            padding-bottom: 1rem; 
+            border-bottom: 1px solid #eee; 
+        } 
+         
+        .modal-title { 
+            font-size: 1.5rem; 
+            color: var(--primary-color); 
+            margin: 0; 
+        } 
+         
+        .close-btn { 
+            background: none; 
+            border: none; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            color: var(--gray-color); 
+            transition: var(--transition); 
+        } 
+         
+        .close-btn:hover { 
+            color: var(--danger-color); 
+            transform: rotate(90deg); 
+        } 
+         
+         
+        .view-toggle { 
+            display: flex; 
+            justify-content: center; 
+            margin-bottom: 1.5rem; 
+            border-bottom: 1px solid #eee; 
+        } 
+         
+        .view-toggle-btn { 
+            background: none; 
+            border: none; 
+            padding: 0.75rem 1.5rem; 
+            cursor: pointer; 
+            position: relative; 
+            color: var(--gray-color); 
+            font-weight: 500; 
+        } 
+         
+        .view-toggle-btn.active { 
+            color: var(--primary-color); 
+        } 
+         
+        .view-toggle-btn.active::after { 
+            content: ''; 
+            position: absolute; 
+            bottom: -1px; 
+            left: 0; 
+            width: 100%; 
+            height: 3px; 
+            background-color: var(--primary-color); 
+            border-radius: 3px 3px 0 0; 
+        } 
+         
+         
+        .notification-badge { 
+            position: fixed; 
+            bottom: 1.5rem; 
+            right: 1.5rem; 
+            background-color: var(--danger-color); 
+            color: white; 
+            width: 2.5rem; 
+            height: 2.5rem; 
+            border-radius: 50%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            font-weight: bold; 
+            cursor: pointer; 
+            box-shadow: var(--box-shadow); 
+            z-index: 1000; 
+            transition: var(--transition); 
+        } 
+         
+        .notification-badge:hover { 
+            transform: scale(1.1); 
+        } 
+         
+        .notification-badge.pulse { 
+            animation: pulse 1.5s infinite; 
+        } 
+         
+        @keyframes pulse { 
+            0% { transform: scale(1); } 
+            50% { transform: scale(1.2); } 
+            100% { transform: scale(1); } 
+        } 
+         
+        .notification-panel { 
+            position: fixed; 
+            bottom: 5rem; 
+            right: 1.5rem; 
+            width: 350px; 
+            max-height: 500px; 
+            overflow-y: auto; 
+            background-color: white; 
+            border-radius: var(--border-radius); 
+            box-shadow: var(--box-shadow); 
+            padding: 1rem; 
+            display: none; 
+            z-index: 1000; 
+            transform: translateY(20px); 
+            opacity: 0; 
+            transition: all 0.3s ease; 
+        } 
+         
+        .notification-panel.show { 
+            display: block; 
+            transform: translateY(0); 
+            opacity: 1; 
+        } 
+         
+        .notification-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 1rem; 
+            padding-bottom: 0.75rem; 
+            border-bottom: 1px solid #eee; 
+        } 
+         
+        .notification-title { 
+            font-size: 1.25rem; 
+            color: var(--primary-color); 
+            margin: 0; 
+        } 
+         
+        .clear-notifications { 
+            background: none; 
+            border: none; 
+            color: var(--danger-color); 
+            cursor: pointer; 
+            font-size: 0.9rem; 
+        } 
+         
+        .notification-item { 
+            padding: 0.75rem; 
+            border-bottom: 1px solid #f0f0f0; 
+            transition: var(--transition); 
+            cursor: pointer; 
+            border-left: 3px solid transparent; 
+        } 
+         
+        .notification-item.unread { 
+            background-color: #f8f9fa; 
+            border-left-color: var(--accent-color); 
+        } 
+         
+        .notification-item:hover { 
+            background-color: #f0f0f0; 
+        } 
+         
+        .notification-item:last-child { 
+            border-bottom: none; 
+        } 
+         
+        .notification-message { 
+            margin-bottom: 0.25rem; 
+            font-weight: 500; 
+        } 
+         
+        .notification-time { 
+            font-size: 0.75rem; 
+            color: var(--gray-color); 
+        } 
+         
+        .no-notifications { 
+            text-align: center; 
+            padding: 1rem; 
+            color: var(--gray-color); 
+        } 
+         
+         
+        footer { 
+            background-color: var(--dark-color); 
+            color: white; 
+            text-align: center; 
+            padding: 2rem 0; 
+            margin-top: auto; 
+        } 
+         
+        .footer-content { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 1rem; 
+        } 
+         
+        .social-links { 
+            display: flex; 
+            justify-content: center; 
+            gap: 1rem; 
+        } 
+         
+        .social-links a { 
+            color: white; 
+            font-size: 1.25rem; 
+            transition: var(--transition); 
+        } 
+         
+        .social-links a:hover { 
+            color: var(--accent-color); 
+        } 
+         
+         
+        .spinner { 
+            display: inline-block; 
+            width: 2rem; 
+            height: 2rem; 
+            border: 3px solid rgba(0, 0, 0, 0.1); 
+            border-radius: 50%; 
+            border-top-color: var(--primary-color); 
+            animation: spin 1s ease-in-out infinite; 
+        } 
+         
+        @keyframes spin { 
+            to { transform: rotate(360deg); } 
+        } 
+         
+         
+        .empty-state { 
+            text-align: center; 
+            padding: 3rem 1rem; 
+            color: var(--gray-color); 
+        } 
+         
+        .empty-state i { 
+            font-size: 3rem; 
+            margin-bottom: 1rem; 
+            color: #ddd; 
+        } 
+         
+         
+        @media (max-width: 992px) { 
+            .posts-container { 
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            } 
+        } 
+         
+        @media (max-width: 768px) { 
+            .header-container { 
+                flex-direction: column; 
+                gap: 1rem; 
+            } 
+             
+            .nav-toggle { 
+                display: block; 
+            } 
+             
+            .nav-links { 
+                flex-direction: column; 
+                width: 100%; 
+                max-height: 0; 
+                overflow: hidden; 
+                transition: max-height 0.3s ease; 
+            } 
+             
+            .nav-links.show { 
+                max-height: 300px; 
+                margin-top: 1rem; 
+            } 
+             
+            .nav-links a { 
+                justify-content: center; 
+            } 
+             
+            .hero h2 { 
+                font-size: 1.8rem; 
+            } 
+             
+            .notification-panel { 
+                width: 90%; 
+                right: 5%; 
+                bottom: 5.5rem; 
+            } 
+        } 
+         
+        @media (max-width: 576px) { 
+            .posts-container { 
+                grid-template-columns: 1fr; 
+            } 
+             
+            .modal-content { 
+                padding: 1rem; 
+            } 
+             
+            .post-actions { 
+                flex-direction: column; 
+            } 
+             
+            .btn { 
+                width: 100%; 
+            } 
+        } 
+    </style> 
+</head> 
+<body> 
+    <header> 
+        <div class="container header-container"> 
+            <a href="#" class="logo"> 
+                <i class="fas fa-search-location"></i> 
+                <span>Lost & Found</span> 
+            </a> 
+             
+            <button class="nav-toggle" id="navToggle"> 
+                <i class="fas fa-bars"></i> 
+            </button> 
+             
+            <ul class="nav-links" id="navLinks"> 
+                <li><a href="#" class="active" id="homeLink"><i class="fas fa-home"></i> 
+Home</a></li> 
+                <li><a href="#" id="postItemLink"><i class="fas fa-plus-circle"></i> Post Item</a></li> 
+                <li><a href="#" id="viewPostsLink"><i class="fas fa-list"></i> View Posts</a></li> 
+                <li><a href="#" id="notificationsLink"><i class="fas fa-bell"></i> Notifications</a></li> 
+            </ul> 
+        </div> 
+    </header> 
+     
+    <section class="hero"> 
+        <div class="container"> 
+            <h2>Reuniting Lost Items With Their Owners</h2> 
+            <p>Our community helps recover lost items by connecting people who found items with 
+those who lost them.</p> 
+            <button class="btn" id="heroPostBtn"> 
+                <i class="fas fa-plus"></i> Post an Item Now 
+            </button> 
+        </div> 
+    </section> 
+     
+    <main class="container"> 
+        <!-- Home View (Recent Posts) --> 
+        <div id="homeView"> 
+            <h2>Recently Lost & Found Items</h2> 
+            <div class="posts-container" id="recentPosts"> 
+                <!-- Posts will be loaded here --> 
+            </div> 
+        </div> 
+         
+        <!-- All Posts View --> 
+        <div id="allPostsView" style="display: none;"> 
+            <div class="view-toggle"> 
+                <button class="view-toggle-btn active" data-view="all">All Items</button> 
+                <button class="view-toggle-btn" data-view="lost">Lost Items</button> 
+                <button class="view-toggle-btn" data-view="found">Found Items</button> 
+            </div> 
+            <div class="posts-container" id="allPosts"> 
+                <!-- All posts will be loaded here --> 
+            </div> 
+        </div> 
+         
+        <!-- Loading State --> 
+        <div id="loadingState" style="display: none; text-align: center; padding: 2rem;"> 
+            <div class="spinner"></div> 
+            <p>Loading posts...</p> 
+        </div> 
+         
+        <!-- Empty State --> 
+        <div class="empty-state" id="emptyState" style="display: none;"> 
+            <i class="fas fa-box-open"></i> 
+            <h3>No Items Found</h3> 
+            <p>There are currently no lost or found items posted.</p> 
+            <button class="btn" id="emptyStateBtn"> 
+                <i class="fas fa-plus"></i> Post First Item 
+            </button> 
+        </div> 
+    </main> 
+     
+    <!-- Post Item Modal --> 
+    <div class="modal" id="postItemModal"> 
+        <div class="modal-content"> 
+            <div class="modal-header"> 
+                <h3 class="modal-title">Post Lost or Found Item</h3> 
+                <button class="close-btn" id="closePostModal">&times;</button> 
+            </div> 
+            <form id="postItemForm"> 
+                <div class="form-group"> 
+                    <label for="postType">Item Type</label> 
+                    <select id="postType" required> 
+                        <option value="">Select Type</option> 
+                        <option value="lost">Lost Item</option> 
+                        <option value="found">Found Item</option> 
+                    </select> 
+                </div> 
+                 
+                <div class="form-group"> 
+                    <label for="itemName">Item Name</label> 
+                    <input type="text" id="itemName" placeholder="e.g. Black Wallet, iPhone 12, etc." 
+required> 
+                </div> 
+                 
+                <div class="form-group"> 
+                    <label for="itemLocation">Location</label> 
+                    <input type="text" id="itemLocation" placeholder="Where was it lost/found?" 
+required> 
+                </div> 
+                 
+                <div class="form-group"> 
+                    <label for="itemDate">Date</label> 
+                    <input type="date" id="itemDate" required> 
+                </div> 
+                 
+                <div class="form-group"> 
+                    <label for="itemDescription">Description</label> 
+                    <textarea id="itemDescription" placeholder="Describe the item in detail (color, 
+brand, distinguishing features)..." required></textarea> 
+                </div> 
+                 
+                <div class="form-group"> 
+                    <label for="contactInfo">Your Contact Information</label> 
+                    <input type="text" id="contactInfo" placeholder="Email or phone number" required> 
+                </div> 
+                 
+                <div class="form-group"> 
+                    <label for="itemImage">Upload Image (optional)</label> 
+                    <input type="file" id="itemImage" accept="image/*"> 
+                    <small class="text-muted">Max file size: 2MB</small> 
+                </div> 
+                 
+                <div class="form-group" style="margin-top: 1.5rem;"> 
+                    <button type="submit" class="btn" id="submitPostBtn"> 
+                        <span id="submitPostText">Submit Post</span> 
+                        <span id="submitPostSpinner" style="display: none;"> 
+                            <span class="spinner" style="width: 1rem; height: 1rem; margin-left: 
+0.5rem;"></span> 
+                        </span> 
+                    </button> 
+                </div> 
+            </form> 
+        </div> 
+    </div> 
+     
+    <!-- Notification System --> 
+    <div class="notification-badge" id="notificationBadge" style="display: none;">0</div> 
+     
+    <div class="notification-panel" id="notificationPanel"> 
+        <div class="notification-header"> 
+            <h3 class="notification-title">Notifications</h3> 
+            <button class="clear-notifications" id="clearNotifications"> 
+                <i class="fas fa-trash-alt"></i> Clear All 
+            </button> 
+        </div> 
+        <div id="notificationItems"> 
+            <!-- Notifications will be loaded here --> 
+        </div> 
+    </div> 
+     
+    <footer> 
+        <div class="container footer-content"> 
+            <p>&copy; 2025 Community Lost & Found. All rights reserved.</p> 
+            <div class="social-links"> 
+                <a href="#"><i class="fab fa-facebook"></i></a> 
+                <a href="#"><i class="fab fa-twitter"></i></a> 
+                <a href="#"><i class="fab fa-instagram"></i></a> 
+            </div> 
+        </div> 
+    </footer> 
+     
+    <script> 
+         
+        const DB_KEY = 'lostAndFoundPosts'; 
+        const NOTIFICATION_KEY = 'lostAndFoundNotifications'; 
+        const SETTINGS_KEY = 'lostAndFoundSettings'; 
+         
+         
+        function initializeDatabase() { 
+            if (!localStorage.getItem(DB_KEY)) { 
+                localStorage.setItem(DB_KEY, JSON.stringify([])); 
+            } 
+             
+            if (!localStorage.getItem(NOTIFICATION_KEY)) { 
+                localStorage.setItem(NOTIFICATION_KEY, JSON.stringify([])); 
+            } 
+             
+            if (!localStorage.getItem(SETTINGS_KEY)) { 
+                localStorage.setItem(SETTINGS_KEY, JSON.stringify({ 
+                    notificationsEnabled: true, 
+                    notificationSound: true, 
+                    darkMode: false 
+                })); 
+            } 
+        } 
+         
+        
+        const navToggle = document.getElementById('navToggle'); 
+        const navLinks = document.getElementById('navLinks'); 
+        const homeLink = document.getElementById('homeLink'); 
+        const postItemLink = document.getElementById('postItemLink'); 
+        const viewPostsLink = document.getElementById('viewPostsLink'); 
+        const notificationsLink = document.getElementById('notificationsLink'); 
+        const heroPostBtn = document.getElementById('heroPostBtn'); 
+        const postItemModal = document.getElementById('postItemModal'); 
+        const closePostModal = document.getElementById('closePostModal'); 
+        const postItemForm = document.getElementById('postItemForm'); 
+        const recentPostsContainer = document.getElementById('recentPosts'); 
+        const allPostsContainer = document.getElementById('allPosts'); 
+        const homeView = document.getElementById('homeView'); 
+        const allPostsView = document.getElementById('allPostsView'); 
+        const loadingState = document.getElementById('loadingState'); 
+        const emptyState = document.getElementById('emptyState'); 
+        const emptyStateBtn = document.getElementById('emptyStateBtn'); 
+        const notificationBadge = document.getElementById('notificationBadge'); 
+        const notificationPanel = document.getElementById('notificationPanel'); 
+        const notificationItems = document.getElementById('notificationItems'); 
+        const clearNotifications = document.getElementById('clearNotifications'); 
+        const viewToggleBtns = document.querySelectorAll('.view-toggle-btn'); 
+        const submitPostBtn = document.getElementById('submitPostBtn'); 
+        const submitPostText = document.getElementById('submitPostText'); 
+        const submitPostSpinner = document.getElementById('submitPostSpinner'); 
+         
+         
+        function init() { 
+            initializeDatabase(); 
+            setupEventListeners(); 
+            loadRecentPosts(); 
+            updateNotificationBadge(); 
+            loadNotifications(); 
+             
+             
+            document.getElementById('itemDate').valueAsDate = new Date(); 
+             
+           
+            setInterval(checkForNewPosts, 30000); 
+             
+            
+            setTimeout(() => { 
+                if (JSON.parse(localStorage.getItem(DB_KEY)).length === 0) { 
+                    simulateFirstNotification(); 
+                } 
+            }, 5000); 
+        } 
+         
+         
+        function setupEventListeners() { 
+             
+            navToggle.addEventListener('click', () => { 
+                navLinks.classList.toggle('show'); 
+            }); 
+             
+             
+            homeLink.addEventListener('click', (e) => { 
+                e.preventDefault(); 
+                showHomeView(); 
+                closeMobileMenu(); 
+            }); 
+             
+            postItemLink.addEventListener('click', (e) => { 
+                e.preventDefault(); 
+                showPostItemModal(); 
+                closeMobileMenu(); 
+            }); 
+             
+            viewPostsLink.addEventListener('click', (e) => { 
+                e.preventDefault(); 
+                showAllPostsView(); 
+                closeMobileMenu(); 
+            }); 
+             
+            notificationsLink.addEventListener('click', (e) => { 
+                e.preventDefault(); 
+                toggleNotificationPanel(); 
+                closeMobileMenu(); 
+            }); 
+             
+             
+            heroPostBtn.addEventListener('click', (e) => { 
+                e.preventDefault(); 
+                showPostItemModal(); 
+            }); 
+             
+            emptyStateBtn.addEventListener('click', (e) => { 
+                e.preventDefault(); 
+                showPostItemModal(); 
+            }); 
+             
+             
+            closePostModal.addEventListener('click', () => { 
+                hidePostItemModal(); 
+            }); 
+             
+             
+            postItemForm.addEventListener('submit', handleFormSubmission); 
+             
+             
+            notificationBadge.addEventListener('click', toggleNotificationPanel); 
+             
+            clearNotifications.addEventListener('click', (e) => { 
+                e.preventDefault(); 
+                clearAllNotifications(); 
+            }); 
+             
+             
+            viewToggleBtns.forEach(btn => { 
+                btn.addEventListener('click', () => { 
+                    viewToggleBtns.forEach(b => b.classList.remove('active')); 
+                    btn.classList.add('active'); 
+                    filterPostsByType(btn.dataset.view); 
+                }); 
+            }); 
+             
+            
+            document.addEventListener('click', (e) => { 
+                if (!notificationPanel.contains(e.target) && e.target !== notificationBadge) { 
+                    hideNotificationPanel(); 
+                } 
+            }); 
+        } 
+         
+         
+        function closeMobileMenu() { 
+            navLinks.classList.remove('show'); 
+        } 
+         
+         
+        function showHomeView() { 
+            homeView.style.display = 'block'; 
+            allPostsView.style.display = 'none'; 
+            navLinks.querySelector('a.active').classList.remove('active'); 
+            homeLink.classList.add('active'); 
+        } 
+         
+        function showAllPostsView() { 
+            homeView.style.display = 'none'; 
+            allPostsView.style.display = 'block'; 
+            navLinks.querySelector('a.active').classList.remove('active'); 
+            viewPostsLink.classList.add('active'); 
+            loadAllPosts(); 
+        } 
+         
+        function filterPostsByType(type) { 
+            const posts = JSON.parse(localStorage.getItem(DB_KEY)); 
+             
+            if (type === 'all') { 
+                renderPosts(posts, allPostsContainer); 
+                return; 
+            } 
+             
+            const filteredPosts = posts.filter(post => post.type === type); 
+            renderPosts(filteredPosts, allPostsContainer); 
+             
+            if (filteredPosts.length === 0) { 
+                allPostsContainer.innerHTML = ` 
+                    <div class="empty-state" style="grid-column: 1 / -1;"> 
+                        <i class="fas fa-${type === 'lost' ? 'frown' : 'smile'}"></i> 
+                        <h3>No ${type} items found</h3> 
+                        <p>There are currently no ${type} items posted.</p> 
+                    </div> 
+                `; 
+            } 
+        } 
+         
+         
+        function showPostItemModal() { 
+            document.getElementById('itemDate').valueAsDate = new Date(); 
+            postItemModal.classList.add('show'); 
+            document.body.style.overflow = 'hidden'; 
+        } 
+         
+        function hidePostItemModal() { 
+            postItemModal.classList.remove('show'); 
+            document.body.style.overflow = ''; 
+        } 
+         
+         
+        function handleFormSubmission(e) { 
+            e.preventDefault(); 
+             
+            const postType = document.getElementById('postType').value; 
+            const itemName = document.getElementById('itemName').value; 
+            const itemLocation = document.getElementById('itemLocation').value; 
+            const itemDate = document.getElementById('itemDate').value; 
+            const itemDescription = document.getElementById('itemDescription').value; 
+            const contactInfo = document.getElementById('contactInfo').value; 
+            const itemImage = document.getElementById('itemImage').files[0]; 
+             
+             
+            submitPostText.textContent = 'Posting...'; 
+            submitPostSpinner.style.display = 'inline-block'; 
+            submitPostBtn.disabled = true; 
+             
+             
+            const newPost = { 
+                id: Date.now(), 
+                type: postType, 
+                name: itemName, 
+                location: itemLocation, 
+                date: itemDate, 
+                description: itemDescription, 
+                contact: contactInfo, 
+                image: null, 
+                timestamp: new Date().toISOString() 
+            }; 
+             
+             
+            if (itemImage) { 
+                if (itemImage.size > 2 * 1024 * 1024) { 
+                    alert('Image size must be less than 2MB'); 
+                    submitPostText.textContent = 'Submit Post'; 
+                    submitPostSpinner.style.display = 'none'; 
+                    submitPostBtn.disabled = false; 
+                    return; 
+                } 
+                 
+                const reader = new FileReader(); 
+                reader.onload = function(e) { 
+                    newPost.image = e.target.result; 
+                    savePost(newPost); 
+                }; 
+                reader.readAsDataURL(itemImage); 
+            } else { 
+                savePost(newPost); 
+            } 
+        } 
+         
+         
+        function savePost(post) { 
+            const posts = JSON.parse(localStorage.getItem(DB_KEY)); 
+            posts.unshift(post); 
+            localStorage.setItem(DB_KEY, JSON.stringify(posts)); 
+             
+             
+            createNotification(post); 
+             
+             
+            submitPostText.textContent = 'Posted Successfully!'; 
+            setTimeout(() => { 
+                submitPostText.textContent = 'Submit Post'; 
+                submitPostSpinner.style.display = 'none'; 
+                submitPostBtn.disabled = false; 
+                postItemForm.reset(); 
+                hidePostItemModal(); 
+                 
+                 
+                loadRecentPosts(); 
+                if (allPostsView.style.display !== 'none') { 
+                    loadAllPosts(); 
+                } 
+                 
+                 
+                showToast('Item posted successfully!', 'success'); 
+            }, 1000); 
+        } 
+         
+         
+        function createNotification(post) { 
+            const notifications = JSON.parse(localStorage.getItem(NOTIFICATION_KEY)); 
+             
+            notifications.unshift({ 
+                id: Date.now(), 
+                postId: post.id, 
+                message: `New ${post.type} item: ${post.name} (${post.location})`, 
+                type: post.type, 
+                read: false, 
+                timestamp: new Date().toISOString() 
+            }); 
+             
+            localStorage.setItem(NOTIFICATION_KEY, JSON.stringify(notifications)); 
+            updateNotificationBadge(); 
+            loadNotifications(); 
+             
+            // Trigger notification effects 
+            triggerNotificationEffects(); 
+        } 
+         
+         
+        function triggerNotificationEffects() { 
+             
+            notificationBadge.classList.add('pulse'); 
+            setTimeout(() => { 
+                notificationBadge.classList.remove('pulse'); 
+            }, 1500); 
+             
+             
+            showToast('New item posted!', 'info'); 
+        } 
+         
+         
+        function loadRecentPosts() { 
+            const posts = JSON.parse(localStorage.getItem(DB_KEY)); 
+            renderPosts(posts.slice(0, 6), recentPostsContainer); 
+             
+            if (posts.length === 0) { 
+                emptyState.style.display = 'block'; 
+                homeView.style.display = 'none'; 
+            } else { 
+                emptyState.style.display = 'none'; 
+                homeView.style.display = 'block'; 
+            } 
+        } 
+         
+         
+        function loadAllPosts() { 
+            loadingState.style.display = 'block'; 
+            allPostsContainer.innerHTML = ''; 
+             
+             
+            setTimeout(() => { 
+                const posts = JSON.parse(localStorage.getItem(DB_KEY)); 
+                renderPosts(posts, allPostsContainer); 
+                loadingState.style.display = 'none'; 
+                 
+                if (posts.length === 0) { 
+                    allPostsContainer.innerHTML = ` 
+                        <div class="empty-state" style="grid-column: 1 / -1;"> 
+                            <i class="fas fa-box-open"></i> 
+                            <h3>No Items Found</h3> 
+                            <p>There are currently no lost or found items posted.</p> 
+                            <button class="btn" onclick="showPostItemModal()"> 
+                                <i class="fas fa-plus"></i> Post First Item 
+                            </button> 
+                        </div> 
+                    `; 
+                } 
+            }, 500); 
+        } 
+         
+         
+        function renderPosts(posts, container) { 
+            container.innerHTML = ''; 
+             
+            if (posts.length === 0) { 
+                container.innerHTML = '<p>No posts found.</p>'; 
+                return; 
+            } 
+             
+            posts.forEach(post => { 
+                container.appendChild(createPostCard(post)); 
+            }); 
+        } 
+         
+         
+        function createPostCard(post) { 
+            const card = document.createElement('div'); 
+            card.className = 'post-card'; 
+             
+             
+            const imageDiv = document.createElement('div'); 
+            imageDiv.className = 'post-image'; 
+             
+            if (post.image) { 
+                imageDiv.style.backgroundImage = `url(${post.image})`; 
+            } else { 
+                imageDiv.classList.add('no-image'); 
+                imageDiv.innerHTML = `<i class="fas fa-${post.type === 'lost' ? 'question-circle' : 
+'check-circle'}"></i>`; 
+            } 
+             
+             
+            const badge = document.createElement('span'); 
+            badge.className = `post-badge badge-${post.type}`; 
+            badge.textContent = post.type; 
+            imageDiv.appendChild(badge); 
+             
+             
+            const contentDiv = document.createElement('div'); 
+            contentDiv.className = 'post-content'; 
+             
+             
+            const title = document.createElement('h3'); 
+            title.className = 'post-title'; 
+            title.textContent = post.name; 
+             
+             
+            const meta = document.createElement('div'); 
+            meta.className = 'post-meta'; 
+             
+            const date = document.createElement('span'); 
+            date.textContent = new Date(post.date).toLocaleDateString(); 
+             
+            meta.appendChild(date); 
+             
+             
+            const description = document.createElement('p'); 
+            description.className = 'post-description'; 
+            description.textContent = post.description; 
+             
+             
+            const location = document.createElement('p'); 
+            location.className = 'post-details'; 
+            location.innerHTML = `<strong>Location:</strong> ${post.location}`; 
+             
+            const contact = document.createElement('p'); 
+            contact.className = 'post-details'; 
+            contact.innerHTML = `<strong>Contact:</strong> ${post.contact}`; 
+             
+            
+            contentDiv.appendChild(title); 
+            contentDiv.appendChild(meta); 
+            contentDiv.appendChild(description); 
+            contentDiv.appendChild(location); 
+            contentDiv.appendChild(contact); 
+             
+             
+            card.appendChild(imageDiv); 
+            card.appendChild(contentDiv); 
+             
+            return card; 
+        } 
+         
+         
+        function updateNotificationBadge() { 
+            const notifications = JSON.parse(localStorage.getItem(NOTIFICATION_KEY)); 
+            const unreadCount = notifications.filter(n => !n.read).length; 
+             
+            if (unreadCount > 0) { 
+                notificationBadge.style.display = 'flex'; 
+                notificationBadge.textContent = unreadCount > 9 ? '9+' : unreadCount; 
+            } else { 
+                notificationBadge.style.display = 'none'; 
+            } 
+        } 
+         
+        function loadNotifications() { 
+            const notifications = JSON.parse(localStorage.getItem(NOTIFICATION_KEY)); 
+            notificationItems.innerHTML = ''; 
+             
+            if (notifications.length === 0) { 
+                notificationItems.innerHTML = '<div class="no-notifications"><p>No notifications </p> 
+        </div>; 
+                return; 
+            } 
+             
+            notifications.slice(0, 10).forEach(notification => { 
+                const item = document.createElement('div'); 
+                item.className = `notification-item ${notification.read ? '' : 'unread'}`; 
+                item.innerHTML = ` 
+                    <div class="notification-message">${notification.message}</div> 
+                    <div class="notification-time">${formatTimeAgo(notification.timestamp)}</div> 
+                `; 
+                 
+                item.addEventListener('click', () => { 
+                    markNotificationAsRead(notification.id); 
+                    // In a real app, you would navigate to the relevant post 
+                    showToast(`Opening ${notification.type} item...`, 'info'); 
+                }); 
+                 
+                notificationItems.appendChild(item); 
+            }); 
+        } 
+         
+        function markNotificationAsRead(id) { 
+            const notifications = JSON.parse(localStorage.getItem(NOTIFICATION_KEY)); 
+            const notification = notifications.find(n => n.id === id); 
+             
+            if (notification && !notification.read) { 
+                notification.read = true; 
+                localStorage.setItem(NOTIFICATION_KEY, JSON.stringify(notifications)); 
+                updateNotificationBadge(); 
+                loadNotifications(); 
+            } 
+        } 
+         
+        function clearAllNotifications() { 
+            localStorage.setItem(NOTIFICATION_KEY, JSON.stringify([])); 
+            updateNotificationBadge(); 
+            loadNotifications(); 
+            showToast('Notifications cleared', 'info'); 
+        } 
+         
+        function toggleNotificationPanel() { 
+            notificationPanel.classList.toggle('show'); 
+             
+            if (notificationPanel.classList.contains('show')) { 
+                 
+                const notifications = JSON.parse(localStorage.getItem(NOTIFICATION_KEY)); 
+                if (notifications.some(n => !n.read)) { 
+                    notifications.forEach(n => n.read = true); 
+                    localStorage.setItem(NOTIFICATION_KEY, JSON.stringify(notifications)); 
+                    updateNotificationBadge(); 
+                    loadNotifications(); 
+                } 
+            } 
+        } 
+         
+        function hideNotificationPanel() { 
+            notificationPanel.classList.remove('show'); 
+        } 
+         
+         
+        function formatTimeAgo(timestamp) { 
+            const now = new Date(); 
+            const date = new Date(timestamp); 
+            const seconds = Math.floor((now - date) / 1000); 
+             
+            if (seconds < 60) return 'Just now'; 
+             
+            const minutes = Math.floor(seconds / 60); 
+            if (minutes < 60) return `${minutes} min ago`; 
+             
+            const hours = Math.floor(minutes / 60); 
+            if (hours < 24) return `${hours} hour${hours !== 1 ? 's' : ''} ago`; 
+             
+            const days = Math.floor(hours / 24); 
+            return `${days} day${days !== 1 ? 's' : ''} ago`; 
+        } 
+         
+        function showToast(message, type = 'info') { 
+             
+            console.log(`${type.toUpperCase()}: ${message}`); 
+        } 
+         
+         
+        function checkForNewPosts() { 
+             
+            console.log('Checking for new posts...'); 
+        } 
+         
+         
+        function simulateFirstNotification() { 
+            const notifications = JSON.parse(localStorage.getItem(NOTIFICATION_KEY)); 
+             
+            if (notifications.length === 0) { 
+                notifications.unshift({ 
+                    id: Date.now(), 
+                    postId: null, 
+                    message: "Welcome to Lost & Found! Post your first item to get started.", 
+                    type: "info", 
+                    read: false, 
+                    timestamp: new Date().toISOString() 
+                }); 
+                 
+                localStorage.setItem(NOTIFICATION_KEY, JSON.stringify(notifications)); 
+                updateNotificationBadge(); 
+                loadNotifications(); 
+                triggerNotificationEffects(); 
+            } 
+        } 
+         
+         
+        init(); 
+         
+         
+        window.showPostItemModal = showPostItemModal; 
+        window.toggleNotificationPanel = toggleNotificationPanel; 
+    </script> 
+</body> 
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-left">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="review.html" class="nav-link">Review</a>
+  </div>
+  <div class="nav-right">
+    <a id="logoutAdmin" class="nav-link" style="cursor:pointer">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  <header>
+    <div class="logo">LF</div>
+    <div class="title">Admin Panel</div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>Post / Edit Item (Admin)</h2>
+      <form id="admin-form">
+        <input type="hidden" name="editId" value="">
+        <label>Finder
+          <input name="finder" placeholder="John D." required>
+        </label>
+        <label>Status
+          <select name="status">
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+        </label>
+        <label>Date
+          <input name="date" type="date" required>
+        </label>
+        <label>Location
+          <input name="location" placeholder="Where it was found/lost">
+        </label>
+        <label>Contact
+          <input name="contact" placeholder="Contact Number" required>
+        </label>
+        <label>Description
+          <textarea name="description"></textarea>
+        </label>
+        <label>Photo
+          <input name="photo" type="file" accept="image/*">
+        </label>
+
+        <div style="margin-top:.6rem;">
+          <button class="primary" type="submit" id="adminSubmit">Save</button>
+          <button type="button" id="adminClear">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="card">
+      <h2>Manage Items</h2>
+      <div id="adminList" class="list"></div>
+    </aside>
+  </main>
+</div>
+
+<script src="app.js"></script>
+<script>
+  if (!isAdmin()) { alert('Admin access required. Redirecting to login.'); location.href='login.html'; }
+  document.getElementById('logoutAdmin').addEventListener('click', () => { logoutAdmin(); location.href='index.html' });
+  renderAdminList();
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lost & Found — Secure with SMS + Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <style> 
+  <div class="bg-container" aria-hidden="true">
+    <img src="cantilan.jpg" alt="cantilan" height="50px" width="50px">
+    <div class="overlay"></div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="logo">🔎</div>
+      <div>
+        <div class="title">Lost & Found Board</div>
+        <div class="subtitle">Post items securely. Auto SMS + Admin Encrypted View</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- LEFT FORM -->
+      <section class="card">
+        <h2>Add an Item</h2>
+        <form id="lf-form">
+          <label>Item name
+            <input name="name" placeholder="e.g., Bando EJ" required>
+          </label>
+          <label>Status
+            <select name="status">
+              <option value="lost">Lost</option>
+              <option value="found">Found</option>
+              <option value="returned">Returned</option>
+            </select>
+          </label>
+          <label>Category
+            <input name="category" placeholder="Wallet, Phone, ID...">
+          </label>
+          <label>Date
+            <input name="date" type="date" required>
+          </label>
+          <label>Location
+            <input name="location" placeholder="Where it was lost/found">
+          </label>
+          <label>Contact
+            <input name="contact" placeholder="+639XXXXXXXXX" required>
+          </label>
+          <label>Description
+            <textarea name="description"></textarea>
+          </label>
+          <label>Photo
+            <input name="photo" type="file" accept="image/*">
+          </label>
+          <div class="actions" style="margin-top:1rem;">
+            <button class="primary" type="submit">Post Item</button>
+            <button type="button" id="clear-all">Clear All</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- RIGHT LIST -->
+      <aside class="card">
+        <h2>Items</h2>
+        <div style="display:flex;gap:.5rem;margin-bottom:.5rem;">
+          <input id="search" placeholder="Search items..." style="flex:1;">
+          <select id="filter-status">
+            <option value="all">All</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+            <option value="returned">Returned</option>
+          </select>
+        </div>
+        <button id="admin-view" class="primary" style="margin-bottom:.6rem;">🔐 Admin View</button>
+        <div id="list" class="list"></div>
+        <div id="empty" hidden>📭 No items yet</div>
+      </aside>
+    </main>
+  </div>
+
+  <footer>© 2025 Lost & Found Secure + SMS Version</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

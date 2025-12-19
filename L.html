@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PRACTICAL RESEARCH</title>
+  <style>
+    :root{--accent:#2563eb}
+    body{margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,#eef2ff,#f8fafc); font-family:Inter, Arial, sans-serif; color:#0b1220}
+    .container{width:100%;max-width:1100px;padding:2rem}
+    h1{text-align:center;margin:0 0 1rem;font-size:1.25rem}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    @media (max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+    .card{background:white;border-radius:14px;padding:1rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;box-shadow:0 8px 24px rgba(16,24,40,.06)}
+    .avatar{width:120px;height:120px;border-radius:50%;overflow:hidden;display:block;flex-shrink:0;border:5px solid var(--accent);}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .name{font-weight:700;color:#0f1724}
+    .role{font-size:.85rem;color:#475569}
+    .controls{display:flex;gap:.6rem;justify-content:center;margin-top:1rem}
+    button{padding:.6rem .75rem;border-radius:10px;border:1px solid rgba(15,23,36,.06);background:white;cursor:pointer}
+    button.primary{background:linear-gradient(135deg,var(--accent),#1e40af);color:white;border:none}
+  </style>
+</head>
+<body>
+  <a href="ht.html" style="color: rgb(105, 25, 167);">website</a>
+  <div class="container">
+    <h1>PRACTICAL RESEARCH GROUP 5</h1>
+    <div class="grid" id="group">
+      <!-- 8 placeholders -->
+      <div class="card">
+        <div class="avatar"><img src="k.jpg" alt="Person 1"></div>
+        <div class="name">Joshua Gary
+        </div>
+        <div class="role">Creator of the website</div>
+      </div>
+      <div class="card">
+        <div class="avatar"><img src="h.jpg" alt="Person 2"></div>
+        <div class="name">Nicole Ramirez</div>
+        <div class="role">Member</div>
+      </div>
+      <div class="card">
+        <div class="avatar"><img src="l.jpg" alt="Person 3"></div>
+        <div class="name">Gerson Gio Omapoy</div>
+        <div class="role">Member</div>
+      </div>
+      <div class="card">
+        <div class="avatar"><img src="o.jpg" alt="Person 4"></div>
+        <div class="name">Angel Ann Canalda</div>
+        <div class="role">Member</div>
+      </div>
+      <div class="card">
+        <div class="avatar"><img src="j.jpg" alt="Person 5"></div>
+        <div class="name">Marjorie Laguna</div>
+        <div class="role">Member</div>
+      </div>
+      <div class="card">
+        <div class="avatar"><img src="g.jpg" alt="Person 6"></div>
+        <div class="name">Clyde Javier Suhayon</div>
+        <div class="role">Member</div>
+      </div>
+      <div class="card">
+        <div class="avatar"><img src="f.jpg" alt="Person 7"></div>
+        <div class="name">Gerry Estrada</div>
+        <div class="role">Member</div>
+      </div>
+      <div class="card">
+        <div class="avatar"><img src="cy.jfif" alt="Person 8"></div>
+        <div class="name">Cyille Guijo</div>
+        <div class="role">Member</div>
+      </div>
+    </div>
+       <div> 
+        <div class="avatar"> <img src="blank" alt="person 9"> </div>
+      <div class="name">Penig Kc</div>
+        <div class="role">Member</div>
+      </div> 
+    </div>
+    
+  </div>
+
+  <script>
+    const replaceBtn = document.getElementById('replace-btn');
+    const fileInput = document.getElementById('file-input');
+    const group = document.getElementById('group');
+
+    replaceBtn.addEventListener('click', ()=> fileInput.click());
+
+    fileInput.addEventListener('change', (e)=>{
+      const files = Array.from(e.target.files).slice(0,8);
+      const cards = Array.from(group.children);
+      files.forEach((file, idx)=>{
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = cards[idx].querySelector('img');
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // Simple collage download: draw 4x2 grid on canvas
+    document.getElementById('download-collage').addEventListener('click', async ()=>{
+      const cards = Array.from(group.children);
+      const imgs = await Promise.all(cards.map(c => {
+        return new Promise(resolve => {
+          const img = c.querySelector('img');
+          const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = ()=> resolve(i); i.onerror = ()=> resolve(null);
+          i.src = img.src;
+        });
+      }));
+
+      const cols = 4, rows = 2;
+      const cell = 600; // pixels
+      const canvas = document.createElement('canvas');
+      canvas.width = cols * cell; canvas.height = rows * cell;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      for(let i=0;i<rows*cols;i++){
+        const r = Math.floor(i/cols), c = i%cols;
+        const x = c*cell, y = r*cell;
+        const img = imgs[i];
+        if(img){
+          // draw circular crop centered
+          const cx = x + cell/2, cy = y + cell/2, rad = cell*0.42;
+          ctx.save();
+          ctx.beginPath(); ctx.arc(cx,cy,rad,0,Math.PI*2); ctx.closePath(); ctx.clip();
+          // draw image covering circle
+          const ar = img.width/img.height;
+          let dw = rad*2, dh = rad*2, sx=0, sy=0, sw=img.width, sh=img.height;
+          ctx.drawImage(img, x + (cell-dw)/2, y + (cell-dh)/2, dw, dh);
+          ctx.restore();
+        }
+      }
+
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'group-collage.png';
+      a.click();
+    });
+  </script>
+</body>
+</html>
